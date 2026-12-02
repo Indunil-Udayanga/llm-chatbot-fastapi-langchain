@@ -13,14 +13,14 @@ load_dotenv()
 groq_api_key = os.getenv("GROQ_API_KEY")
 
 llm = ChatGroq(
-    groq_api_key=groq_api_key,
-    model="openai/gpt-oss-120b",
-    temperature=0
+    groq_api_key  = groq_api_key,
+    model = "openai/gpt-oss-120b",
+    temperature = 0
 )
 
 prompt = ChatPromptTemplate.from_messages(
     [
-    SystemMessage(content="You are an intelligent chatbot. Answer the following questions."),
+    SystemMessage(content = "You are an intelligent chatbot. Answer the following questions."),
     MessagesPlaceholder(variable_name="history"),
     ("user", "{question}")
 
@@ -50,7 +50,6 @@ def chat(q: Question):
     return {"response": response}
 
 from fastapi.responses import FileResponse
-
 @app.get("/")
 def home():
     return FileResponse("index.html")
