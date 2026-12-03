@@ -35,7 +35,6 @@
     flex-direction:column;
   }
 
-  /* ---------- signature: live signal line ---------- */
   .signal{
     position:relative;
     height:2px;
@@ -59,7 +58,6 @@
   }
   .signal.thinking::after{ animation-duration: 0.9s; }
 
-  /* ---------- header ---------- */
   header{
     display:flex;
     align-items:center;
@@ -109,7 +107,6 @@
     letter-spacing: 0.02em;
   }
 
-  /* ---------- chat area ---------- */
   main{
     flex:1;
     overflow-y:auto;
@@ -206,7 +203,6 @@
     40% { opacity: 1; transform: translateY(-2px); }
   }
 
-  /* ---------- composer ---------- */
   .composer-wrap{
     padding: 16px 28px 26px;
     display:flex;
@@ -301,7 +297,6 @@
     color: var(--text-dim);
   }
 
-  /* focus visibility for accessibility */
   button:focus-visible{
     outline: 2px solid var(--accent);
     outline-offset: 2px;
@@ -310,7 +305,6 @@
     outline: none;
   }
 
-  /* scrollbar */
   main::-webkit-scrollbar{ width:8px; }
   main::-webkit-scrollbar-thumb{ background: var(--border); border-radius:4px; }
 
