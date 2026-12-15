@@ -1,10 +1,17 @@
-# LLM Chatbot using FastAPI, LangChain & Groq
+# Pulse  – LLM Conversational Chatbot
 
-## Overview
+An AI-powered conversational chatbot built using **Python, FastAPI, LangChain, and Groq LLM**.
 
-This project is an AI-powered conversational chatbot built using Python, FastAPI, LangChain, and Groq LLM.
+Pulse enables natural language interactions with context-aware responses by maintaining conversation history.
 
-It allows users to interact with an AI assistant through natural language conversations. The chatbot maintains conversation history and uses previous messages to generate context-aware responses.
+## Features
+
+- AI-powered conversational responses
+- Conversation history management
+- Context-aware follow-up questions
+- FastAPI REST API integration
+- Groq-hosted GPT-OSS-120B model
+- Interactive web interface
 
 ## Technologies Used
 
@@ -17,43 +24,40 @@ It allows users to interact with an AI assistant through natural language conver
 - HTML, CSS, JavaScript
 - Python-dotenv
 
-## Features
-
-- AI-powered conversational responses
-- Natural language interaction
-- Conversation history management
-- Context-aware responses using previous messages
-- REST API using FastAPI
-- Groq LLM integration
-- Frontend and backend communication using API endpoints
-
 ## Architecture
 
-User Question → FastAPI Backend → LangChain Prompt Template → Groq LLM → Output Parser → AI Response
-
-Conversation history is included in the prompt to provide conversational context.
-
-## How It Works
-
-1. The user sends a question through the chatbot interface.
-2. FastAPI receives the question through the `/chat` endpoint.
-3. LangChain combines the question with previous conversation history.
-4. The Groq LLM generates a response.
-5. The output parser extracts the response text.
-6. The conversation history is updated.
-7. The AI-generated response is returned to the user.
+```text
+User
+  ↓
+Frontend (HTML/CSS/JS)
+  ↓
+FastAPI Backend
+  ↓
+LangChain Prompt Template
+  ↓
+Conversation History
+  ↓
+Groq LLM (GPT-OSS-120B)
+  ↓
+AI Response
+```
 
 ## Installation
 
+**1. Clone the repository**
+
 ```bash
 git clone https://github.com/Indunil-Udayanga/llm-chatbot-fastapi-langchain.git
-
 cd llm-chatbot-fastapi-langchain
-
-pip install fastapi uvicorn langchain langchain-groq python-dotenv
 ```
 
-## Environment Variables
+**2. Install dependencies**
+
+```bash
+pip install fastapi uvicorn langchain langchain-core langchain-groq python-dotenv
+```
+
+**3. Configure environment variables**
 
 Create a `.env` file:
 
@@ -61,45 +65,20 @@ Create a `.env` file:
 GROQ_API_KEY=your_groq_api_key
 ```
 
-## Run the Application
+**4. Run the application**
 
 ```bash
-uvicorn main:app --reload
+uvicorn backend:app --reload
 ```
 
-Open:
-
-```text
-http://127.0.0.1:8000
-```
-
-## API Endpoint
-
-**POST** `/chat`
-
-Example request:
-
-```json
-{
-    "question": "What is Artificial Intelligence?"
-}
-```
-
-Example response:
-
-```json
-{
-    "response": "Artificial Intelligence is..."
-}
-```
+Open `http://127.0.0.1:8000` in your browser.
 
 ## Future Improvements
 
-- User-specific conversation history
-- Persistent chat history
+- PDF document upload
+- Retrieval-Augmented Generation (RAG)
+- Persistent conversation history
 - Streaming AI responses
-- Conversational RAG integration
-- Improved frontend chat interface
 
 ## Author
 
@@ -107,4 +86,6 @@ Example response:
 
 Aspiring AI & Machine Learning Engineer | Computer Science Undergraduate
 
-GitHub: https://github.com/Indunil-Udayanga
+---
+
+⭐ If you find this project interesting, consider giving it a star!
